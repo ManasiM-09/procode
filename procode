@@ -1,0 +1,27 @@
+#!/bin/bash
+
+# To check whether git is installed or not
+if ! command -v git &> /dev/null
+then
+    echo "Git not found... Installing git..."
+    sudo yum install git -y
+    echo "Git installed successfully"
+else
+    echo "Git is already installed"
+fi
+
+# To clone a repo
+Repo_link="https://github.com/ManasiM-09/Project1_My_First_Project-.git"
+Repo_name="Project1_My_First_Project-"
+s3_bucket_name="s3://amznlst-bucket/"
+
+if [ -d "$Repo_name" ]
+then
+    echo "Already Repo exists"
+else
+    echo "Not cloned... Cloning now"
+    git clone "$Repo_link"
+fi
+
+# To copy repo and pasting it to s3
+aws s3 cp Project1_My_First_Project- s3://amznlst-bucket/ --recursive
